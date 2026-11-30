@@ -56,8 +56,6 @@ import xml.etree.ElementTree as ET
 from datetime import datetime
 from pathlib import Path
 
-CONFIG_FILE = "config.py"
-
 NS = "{http://schemas.assemblee-nationale.fr/referentiel}"
 SCHEMA = "an_cr_seance/1"
 ADOPTE = "adopt\u00e9"
@@ -765,50 +763,14 @@ import json
 import sys
 from pathlib import Path, PurePosixPath
 
-cwd = Path.cwd().resolve()
-locations = [cwd]
-try:
-    locations.insert(0, Path(__file__).resolve().parent)
-except NameError:
-    pass
-
-
-PROJECT_ROOT = None
-
-for location in locations:
-    candidates = [location, *location.parents]
-
-    PROJECT_ROOT = next(
-        (path for path in candidates
-         if (path / "lib" / CONFIG_FILE).is_file()),
-        None
-    )
-
-    if PROJECT_ROOT is None:
-        PROJECT_ROOT = next(
-            (path / "data" for path in candidates
-             if (path / "data" / "lib" / CONFIG_FILE).is_file()),
-            None
-        )
-
-    if PROJECT_ROOT is None:
-        for child in location.iterdir():
-            if (child / "lib" / CONFIG_FILE).is_file():
-                PROJECT_ROOT = child
-                break
-
-            if (child / "data" / "lib" / CONFIG_FILE).is_file():
-                PROJECT_ROOT = child / "data"
-                break
-
-    if PROJECT_ROOT is not None:
-        break
-
+location = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd().resolve()
+PROJECT_ROOT = next(
+    (path for path in (location, *location.parents)
+     if (path / "lib" / "config.py").is_file()),
+    None,
+)
 if PROJECT_ROOT is None:
-    raise FileNotFoundError(
-        f"Impossible de trouver la racine du dépôt data (lib/{CONFIG_FILE})."
-    )
-
+    raise FileNotFoundError("Impossible de trouver la racine du repository data.")
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from lib.config import AN_BRONZE, AN_SILVER
