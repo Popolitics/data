@@ -12,17 +12,9 @@ import json
 import io
 import glob
 import os
-import sys
-
-from pathlib import Path
-
-# Racine du repository data
-PROJECT_ROOT = Path.cwd().resolve().parents[2]
-sys.path.insert(0, str(PROJECT_ROOT))
 
 # Configuration des chemins
 from lib.config import AN_BRONZE
-
 
 # %%
 url_dep = 'https://data.assemblee-nationale.fr/static/openData/repository/17/amo/deputes_actifs_csv_opendata/liste_deputes_excel.csv'

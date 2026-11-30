@@ -12,13 +12,6 @@ import json
 import io
 import glob
 import os
-import sys
-
-from pathlib import Path
-
-# Racine du repository data
-PROJECT_ROOT = Path.cwd().resolve().parents[2]
-sys.path.insert(0, str(PROJECT_ROOT))
 
 # Configuration des chemins
 from lib.config import AN_BRONZE
