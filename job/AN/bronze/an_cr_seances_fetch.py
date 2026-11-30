@@ -13,21 +13,11 @@
 import hashlib
 import json
 import shutil
-import sys
 import zipfile
 from pathlib import Path, PurePosixPath
 
 import requests
 
-location = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd().resolve()
-PROJECT_ROOT = next(
-    (path for path in (location, *location.parents)
-     if (path / "lib" / "config.py").is_file()),
-    None,
-)
-if PROJECT_ROOT is None:
-    raise FileNotFoundError("Impossible de trouver la racine du repository data.")
-sys.path.insert(0, str(PROJECT_ROOT))
 from lib.config import AN_BRONZE
 
 # %%

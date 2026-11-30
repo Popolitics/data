@@ -12,19 +12,6 @@ import json
 import io
 import glob
 import os
-import sys
-
-from pathlib import Path
-
-location = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd().resolve()
-PROJECT_ROOT = next(
-    (path for path in (location, *location.parents)
-     if (path / "lib" / "config.py").is_file()),
-    None,
-)
-if PROJECT_ROOT is None:
-    raise FileNotFoundError("Impossible de trouver la racine du repository data.")
-sys.path.insert(0, str(PROJECT_ROOT))
 
 # Configuration des chemins
 from lib.config import AN_BRONZE
