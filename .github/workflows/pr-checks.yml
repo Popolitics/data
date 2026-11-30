@@ -62,7 +62,7 @@ jobs:
             else
               echo "✅ $header"
             fi
-          done < <(git rev-list --no-merges "$base"..HEAD)
+          done < <(git rev-list --first-parent --no-merges "$base"..HEAD)
           if [ "$fail" -ne 0 ]; then
             echo "Format attendu : <type>(<scope>): <sujet>  (Conventional Commits)"
             exit 1
