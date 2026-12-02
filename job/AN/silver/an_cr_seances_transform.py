@@ -762,7 +762,7 @@ def main(argv: list[str] | None = None) -> None:
 import json
 from pathlib import PurePosixPath
 
-from lib.config import AN_BRONZE, AN_SILVER
+from popolitics_lib.config import AN_BRONZE, AN_SILVER
 
 
 BRONZE_DIR = AN_BRONZE / 'cr_seances'

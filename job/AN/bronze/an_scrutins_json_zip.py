@@ -3,34 +3,70 @@
 # Source: src/AN/bronze/an_scrutins_json_zip.ipynb
 
 # %%
-import pandas as pd
-import seaborn as sns
-import matplotlib
 import requests
 import zipfile
-import json
 import io
-import glob
-import os
+import logging
+import sys
 
 # Configuration des chemins
-from lib.config import AN_BRONZE
+from popolitics_lib.config import AN_BRONZE
 
 # %%
+# Configuration du logger
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s",
+    handlers=[logging.StreamHandler(sys.stdout)],
+    force=True
+)
+
+# %%
+logging.info("Début du téléchargements du fichier Scrutins.json.zip depuis l'Assemblée Nationale")
+
 url = "https://data.assemblee-nationale.fr/static/openData/repository/17/loi/scrutins/Scrutins.json.zip"
 
-response = requests.get(url)
-response.raise_for_status()
+try:
+    logging.info("Téléchargement du fichier Scrutins.json.zip depuis l'Assemblée Nationale")
 
-zip_file = zipfile.ZipFile(io.BytesIO(response.content))
+    response = requests.get(url)
+    response.raise_for_status()
 
-print(len(zip_file.namelist()), "fichiers dans le ZIP")
+    zip_file = zipfile.ZipFile(io.BytesIO(response.content))
+
+    print(len(zip_file.namelist()), "fichiers dans le ZIP")
+
+    logging.info(f"Fichier chargé avec succès : {len(zip_file.namelist())} fichiers dans le ZIP")
+
+except Exception as e:
+    logging.exception(
+        f"ÉCHEC DU TRAITEMENT : impossible de récupérer le fichier Scrutins.json.zip. "
+        f"Erreur : {e}"
+    )
+    raise RuntimeError("Échec du chargement du fichier Scrutins.json.zip") from e
+
+logging.info("Traitement du fichier Scrutins.json.zip terminé avec succès")
 
 # %%
-output_file = AN_BRONZE / "scrutins.json.zip"
-output_file.parent.mkdir(parents=True, exist_ok=True)
+try:
+    logging.info("Début de l'enregistrement du fichier Scrutins.json.zip dans le répertoire bronze")
 
-output_file.write_bytes(response.content)
+    output_file = AN_BRONZE / "scrutins.json.zip"
+    output_file.parent.mkdir(parents=True, exist_ok=True)
 
-print(f"Fichier enregistré : {output_file}")
+    output_file.write_bytes(response.content)
+
+    print(f"Fichier enregistré : {output_file}")
+
+    logging.info(f"Fichier enregistré avec succès : {output_file}")
+
+except Exception as e:
+    logging.exception(
+        f"ÉCHEC DU TRAITEMENT : impossible d'enregistrer le fichier Scrutins.json.zip. "
+        f"Erreur : {e}"
+    )
+    raise RuntimeError("ÉCHEC DU TRAITEMENT") from e
+
+logging.info("Enregistrement du fichier Scrutins.json.zip terminé avec succès")
 

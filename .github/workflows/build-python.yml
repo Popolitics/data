@@ -11,7 +11,8 @@ on:
       - 'requirements.txt'
       - 'src/**'
       - 'job/**'
-      - 'lib/**'
+      - 'popolitics_lib/**'
+      - 'pyproject.toml'
       - '.github/workflows/build-python.yml'
 
 permissions:

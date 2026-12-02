@@ -9,6 +9,8 @@ on:
       - 'src/**'
       - 'job/**'
       - 'flows/**'
+      - 'popolitics_lib/**'
+      - 'pyproject.toml'
       - 'Dockerfile'
       - '.dockerignore'
       - '.github/workflows/deploy.yml'

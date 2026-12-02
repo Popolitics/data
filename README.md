@@ -68,8 +68,9 @@ Git, le notebook ne l'importe donc pas. Si le parseur évolue, mettre à jour
 
 ### Sorties
 
-Les notebooks utilisent `lib.config` et écrivent sous `DATA_ROOT` (valeur par
-défaut : `/data`) :
+Les notebooks utilisent `popolitics_lib.config` et écrivent sous `DATA_ROOT`
+(par défaut, le partage `\\srv\popolitics\data` sous Windows et `/data` sous
+Linux) :
 
 ```text
 AN/bronze/cr_seances/
@@ -86,13 +87,20 @@ ses sorties contiennent le texte et les métadonnées utiles à un traitement
 RAG ultérieur. Le code source ne découpe pas les textes en chunks, ne calcule
 pas d'embeddings et n'insère rien dans PostgreSQL/pgvector.
 
-Les notebooks cherchent la racine du dépôt depuis leur répertoire courant ;
-une version convertie en `.py` la cherche d'abord depuis `__file__`, donc
-depuis son emplacement sous `job`. Dans les deux cas, les données sont
-stockées via `lib.config` sous `DATA_ROOT` (défaut : `/data`), pas à côté du
-script. En déploiement, monter `job` et le répertoire de données dans
-l'environnement d'exécution et définir `DATA_ROOT` vers ce montage. Le
-`docker-compose.yml` actuel ne monte pas encore `job` ni `/data`, et aucun
-flow Kestra ne lance encore ces scripts.
+Les chemins de données sont calculés par `popolitics_lib.config` sous
+`DATA_ROOT`. Sur Windows, les notebooks s'exécutent localement et utilisent la
+racine du dépôt comme stockage local (`AN/`, `EU/` et `SNT/`). En production
+Linux, la racine par défaut est `/data`. Les deux environnements conservent
+ainsi la même arborescence relative. Définir `DATA_ROOT` uniquement si la
+racine locale ou le point de montage diffère.
+
+Pour la production, `Dockerfile` et `Dockerfile.python` définissent
+`DATA_ROOT=/data`; l'infrastructure doit monter le stockage distant à cet
+emplacement. `job_deploy.sh` convertit les notebooks en scripts sous `job/`.
+Après génération, pousser les notebooks et les scripts générés sur `main` :
+les workflows GitHub construisent et publient les images GHCR, puis
+`deploy.yml` met à jour les références d'image dans `Popolitics/infra`.
+Le serveur de production ne clone donc pas ce dépôt. Aucun flow Kestra ne
+lance encore ces scripts automatiquement.
 
 Le téléchargement requiert `requests`, déjà déclaré dans `pyproject.toml`.
