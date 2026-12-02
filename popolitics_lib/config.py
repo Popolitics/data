@@ -1,3 +1,4 @@
+
 import os
 import sys
 from pathlib import Path
@@ -8,11 +9,14 @@ def find_project_root() -> Path:
     Détecte la racine du repository data à partir de l'emplacement de ce module.
     """
     module_path = Path(__file__).resolve()
+
     for candidate in module_path.parents:
-        if (candidate / "lib" / "config.py").is_file():
+        if (candidate / "popolitics_lib" / "config.py").is_file():
             return candidate
 
-    raise FileNotFoundError("Impossible de trouver la racine du repository data.")
+    raise FileNotFoundError(
+        "Impossible de trouver la racine du repository data."
+    )
 
 
 # Détection de la racine du repository
@@ -23,8 +27,9 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 
-# Racine des données (variable d'environnement prioritaire)
-DATA_ROOT = Path(os.getenv("DATA_ROOT", "/data"))
+# Racine des données : dépôt local sous Windows, volume monté en production.
+DEFAULT_DATA_ROOT = PROJECT_ROOT if os.name == "nt" else Path("/data")
+DATA_ROOT = Path(os.getenv("DATA_ROOT", str(DEFAULT_DATA_ROOT)))
 
 
 # Assemblée nationale

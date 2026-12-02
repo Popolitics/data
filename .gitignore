@@ -1,16 +1,22 @@
 # Kestra local runtime
 .kestra/
 
-# env (contient KESTRA_DB_PASSWORD)
-.env
+# IDE
+.vscode/
 
-# tool-specific (not shared across the team)
+# Local data mirror of the production /data volume
+/AN/
+/EU/
+/SNT/
+
+# Environment
+.env
+.conda/
+
+# Tool-specific (not shared across the team)
 CLAUDE.md
 
-@"
+# Python
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
-"@ | Add-Content .gitignore
-
-bronze_silver_RAG.py

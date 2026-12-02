@@ -1,4 +1,4 @@
-FROM python:3.10-slim
+FROM python:3.11-slim
 
 WORKDIR /app
 
@@ -6,6 +6,7 @@ ENV PYTHONUNBUFFERED=1
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONPATH=/app
 ENV MPLBACKEND=Agg
+ENV DATA_ROOT=/data
 
 COPY requirements.txt /app/requirements.txt
 
@@ -13,4 +14,4 @@ RUN pip install --no-cache-dir -r /app/requirements.txt
 
 COPY src/ /app/src/
 COPY job/ /app/job/
-COPY lib/ /app/lib/
+COPY popolitics_lib/ /app/popolitics_lib/
