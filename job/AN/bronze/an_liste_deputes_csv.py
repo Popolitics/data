@@ -58,7 +58,7 @@ try:
   logging.info("Normalisation du fichier des députés")
 
   # Récupérer les colonnes de type object
-  colonnes_object = df_dep.select_dtypes(include="object").columns
+  colonnes_object = df_dep.select_dtypes(include=["object", "str"]).columns
 
   # Convertir ces colonnes en string
   df_dep[colonnes_object] = df_dep[colonnes_object].astype("string")
