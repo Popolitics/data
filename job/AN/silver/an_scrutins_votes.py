@@ -26,7 +26,7 @@ logging.basicConfig(
 # %%
 
 # Chemin vers le fichier ZIP dans Bronze
-zip_file = AN_BRONZE / "Scrutins.json.zip"
+zip_file = AN_BRONZE / "scrutins.json.zip"
 
 # Ouvrir le ZIP et récupérer la liste des fichiers
 with zipfile.ZipFile(zip_file, "r") as zip_ref:
