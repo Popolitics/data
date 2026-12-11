@@ -64,7 +64,8 @@ try:
     df_votes_with_majority = df_votes.merge(
         group_majority[["uid_scrutin", "organe_groupe", "group_majority_position"]],
         on=["uid_scrutin", "organe_groupe"],
-        how="left"
+        how="left",
+        validate="many_to_one"
     )
     
     df_votes_with_majority["is_loyal"] = df_votes_with_majority["position"] == df_votes_with_majority["group_majority_position"]
@@ -101,8 +102,8 @@ try:
     ).reset_index().rename(columns={"id_orateur_clean": "depute_id"})
     
     # 3. FUSION GOLD DEPUTY pour obtenir les KPIs finaux sous forme d'une table unique
-    df_deputy_kpis = df_dep.merge(deputy_votes_kpi, left_on="identifiant", right_on="depute_id", how="left")
-    df_deputy_kpis = df_deputy_kpis.merge(deputy_interventions_kpi, on="depute_id", how="left")
+    df_deputy_kpis = df_dep.merge(deputy_votes_kpi, left_on="identifiant", right_on="depute_id", how="left", validate="one_to_one")
+    df_deputy_kpis = df_deputy_kpis.merge(deputy_interventions_kpi, on="depute_id", how="left", validate="one_to_one")
     
     for col in ["total_votes_possible", "votes_pour", "votes_contre", "abstentions", "votes_exprimes", "votes_loyaux", "votes_divergents", "interventions_count", "seances_interventions"]:
         df_deputy_kpis[col] = df_deputy_kpis[col].fillna(0).astype(int)
@@ -125,7 +126,7 @@ try:
     ).reset_index()
     group_votes_kpi["cohesion_score"] = (group_votes_kpi["votes_loyaux"] / group_votes_kpi["votes_exprimes"]).fillna(0.0)
     
-    df_group_kpis = group_size.merge(group_votes_kpi, left_on="groupe_code", right_on="organe_groupe", how="left")
+    df_group_kpis = group_size.merge(group_votes_kpi, left_on="groupe_code", right_on="organe_groupe", how="left", validate="one_to_one")
 
     logging.info(f"Calcul des KPI Députés ({len(df_deputy_kpis)}) et Groupes ({len(df_group_kpis)}) terminé avec succès !")
 

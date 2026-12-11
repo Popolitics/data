@@ -34,7 +34,7 @@ try:
 
 except Exception as e:
     logging.exception(f"Échec du chargement du fichier des députés : {e}")
-    raise RuntimeError("Échec du traitement des députés") from e
+    raise RuntimeError("Échec du chargement du fichier des députés") from e
 
 # %%
 logging.info("Début du traitement : Normalisation des députés")
@@ -90,7 +90,7 @@ try:
     
 except Exception as e:
     logging.exception(f"Échec de la normalisation des députés : {e}")
-    raise RuntimeError("Échec du traitement des députés") from e
+    raise RuntimeError("Échec de la normalisation des députés") from e
     
 
 # %%
@@ -108,5 +108,5 @@ try:
 
 except Exception as e:
     logging.exception(f"Échec de la sauvegarde de la table Silver des députés : {e}")
-    raise RuntimeError("Échec du traitement des députés") from e
+    raise RuntimeError("Échec de la sauvegarde de la table Silver des députés") from e
 

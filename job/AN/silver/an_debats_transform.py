@@ -25,7 +25,7 @@ logging.basicConfig(
 logging.info("Début de la transformation Silver : Extraction des interventions")
 
 zip_path = AN_BRONZE / "syseron.xml.zip"
-ns = {"an": "http://schemas.assemblee-nationale.fr/referentiel"}
+ns = {"an": "https://schemas.assemblee-nationale.fr/referentiel"}
 lignes = []
 
 def texte_complet(element):
