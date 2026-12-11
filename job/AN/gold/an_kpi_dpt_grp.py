@@ -101,15 +101,32 @@ try:
         seances_interventions=("date_seance", "nunique")
     ).reset_index().rename(columns={"id_orateur_clean": "depute_id"})
     
-    # 3. FUSION GOLD DEPUTY pour obtenir les KPIs finaux sous forme d'une table unique
-    df_deputy_kpis = df_dep.merge(deputy_votes_kpi, left_on="identifiant", right_on="depute_id", how="left", validate="one_to_one")
-    df_deputy_kpis = df_deputy_kpis.merge(deputy_interventions_kpi, on="depute_id", how="left", validate="one_to_one")
-    
-    for col in ["total_votes_possible", "votes_pour", "votes_contre", "abstentions", "votes_exprimes", "votes_loyaux", "votes_divergents", "interventions_count", "seances_interventions"]:
-        df_deputy_kpis[col] = df_deputy_kpis[col].fillna(0).astype(int)
-    
-    df_deputy_kpis["taux_participation"] = df_deputy_kpis["taux_participation"].fillna(0.0)
-    df_deputy_kpis["taux_fidelite"] = df_deputy_kpis["taux_fidelite"].fillna(0.0)
+    # 3. FUSION GOLD DEPUTY
+
+    # Harmonisation des clés
+    deputy_votes_gold = deputy_votes_kpi.rename(
+        columns={"depute_id": "identifiant"}
+    )
+
+    deputy_interventions_gold = deputy_interventions_kpi.rename(
+        columns={"depute_id": "identifiant"}
+    )
+
+    # Fusion KPI votes
+    df_deputy_kpis = df_dep.merge(
+        deputy_votes_gold,
+        on="identifiant",
+        how="left",
+        validate="one_to_one"
+    )
+
+    # Fusion KPI interventions
+    df_deputy_kpis = df_deputy_kpis.merge(
+        deputy_interventions_gold,
+        on="identifiant",
+        how="left",
+        validate="one_to_one"
+    )
     
     # 4. KPI GROUPES (GOLD)
     total_seats = len(df_dep)
