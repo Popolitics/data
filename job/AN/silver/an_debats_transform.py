@@ -25,7 +25,7 @@ logging.basicConfig(
 logging.info("Début de la transformation Silver : Extraction des interventions")
 
 zip_path = AN_BRONZE / "syseron.xml.zip"
-ns = {"an": "https://schemas.assemblee-nationale.fr/referentiel"}
+ns = {"an": "http://schemas.assemblee-nationale.fr/referentiel"}
 lignes = []
 
 def texte_complet(element):
@@ -88,6 +88,9 @@ try:
                             "texte": " ".join(textes) if textes else None
                         })
                         
+    if not lignes:
+        raise ValueError(f"Aucune intervention extraite des fichiers XML de {zip_path}")
+
     df_interventions = pd.DataFrame(lignes)
     
     # Nettoyage et typage
@@ -99,6 +102,9 @@ try:
 except Exception as e:
     logging.exception(f"Échec de la transformation Silver des débats : {e}")
     raise RuntimeError("Échec de la transformation Silver des débats") from e
+
+# %%
+df_interventions.head()
 
 # %%
 logging.info("Sauvegarde de la table Silver des interventions")    
