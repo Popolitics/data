@@ -162,8 +162,8 @@ try:
         .groupby(["uid_scrutin", "organe_groupe", "position"])
         .size()
         .reset_index(name="count")
-        .sort_values(["uid_scrutin", "organe_groupe", "count"], ascending=[True, True, False])
-        .drop_duplicates(subset=["uid_scrutin", "organe_groupe"])
+        .sort_values(["uid_scrutin", "groupe_code", "count"], ascending=[True, True, False])
+        .drop_duplicates(subset=["uid_scrutin", "groupe_code"])
         .rename(columns={"position": "group_majority_position"})
     )
 
