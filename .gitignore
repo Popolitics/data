@@ -20,3 +20,7 @@ CLAUDE.md
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
+
+# Fichiers de test
+test*.py
+test*.ipynb
