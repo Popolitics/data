@@ -24,16 +24,6 @@ logging.basicConfig(
 )
 
 # %%
-# Configuration du logger
-
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s",
-    handlers=[logging.StreamHandler(sys.stdout)],
-    force=True
-)
-
-# %%
 
 # Chemin vers le fichier ZIP dans Bronze
 zip_file = AN_BRONZE / "scrutins.json.zip"
@@ -44,10 +34,6 @@ with zipfile.ZipFile(zip_file, "r") as zip_ref:
 
 # %%
 zip_ref.namelist()[:5]
-
-# %%
-scrutins = []
-votes_individuels = []
 
 # %%
 
