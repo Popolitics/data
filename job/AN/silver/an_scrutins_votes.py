@@ -36,10 +36,6 @@ with zipfile.ZipFile(zip_file, "r") as zip_ref:
 zip_ref.namelist()[:5]
 
 # %%
-scrutins = []
-votes_individuels = []
-
-# %%
 
 logging.info("Traitement du fichier des scrutins et votes : %s", zip_file)
 
